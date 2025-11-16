@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Get $1000 Walmart Credit through our NRU programme. Complete simple tasks and receive credit for groceries and essentials.">
+    <title>Get $1000 Walmart Credit - Easy 3-Step Process</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --walmart-blue: 210 100% 43%;
+            --walmart-blue-hover: 210 100% 35%;
+            --walmart-yellow: 45 100% 57%;
+            --walmart-navy: 214 90% 13%;
+            
+            --background: 0 0% 100%;
+            --foreground: 214 90% 13%;
+            --card: 0 0% 100%;
+            --card-foreground: 214 90% 13%;
+            --primary: 210 100% 43%;
+            --primary-foreground: 0 0% 100%;
+            --secondary: 214 100% 27%;
+            --secondary-foreground: 0 0% 100%;
+            --muted: 210 40% 96%;
+            --muted-foreground: 215 16% 47%;
+            --accent: 45 100% 57%;
+            --accent-foreground: 214 90% 13%;
+            --border: 214 32% 91%;
+            --ring: 210 100% 43%;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: hsl(var(--background));
+            color: hsl(var(--foreground));
+            line-height: 1.5;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: hsl(var(--primary));
+            color: hsl(var(--primary-foreground));
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .header-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 4rem;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .header-btn {
+            background: transparent;
+            border: none;
+            color: hsl(var(--primary-foreground));
+            cursor: pointer;
+            padding: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s;
+        }
+
+        .header-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-desktop {
+            display: none;
+            background-color: rgba(0, 48, 135, 0.3);
+            border-radius: 9999px;
+            width: 3.25rem;
+            height: 3.25rem;
+            padding: 0.625rem;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0.5rem 0.75rem;
+            border-radius: 1.5rem;
+            min-width: 3.75rem;
+            position: relative;
+        }
+
+        .nav-btn-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            margin-bottom: 0.125rem;
+        }
+
+        .nav-btn-text {
+            font-size: 0.625rem;
+            font-weight: 600;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: 0.25rem;
+            right: 0.5rem;
+            background-color: hsl(var(--accent));
+            color: hsl(var(--primary));
+            font-size: 0.6875rem;
+            font-weight: bold;
+            padding: 0.125rem 0.375rem;
+            border-radius: 0.625rem;
+            min-width: 1.125rem;
+            text-align: center;
+        }
+
+        /* Desktop Header Styles */
+        @media (min-width: 768px) {
+            .header-flex {
+                padding: 0 1.5rem;
+            }
+
+            .nav-left .header-btn:first-child,
+            .nav-left .header-btn:nth-child(2) {
+                display: none;
+            }
+
+            .logo-desktop {
+                display: flex;
+            }
+
+            .nav-btn {
+                flex-direction: row;
+                gap: 0.5rem;
+                height: 3.25rem;
+                min-width: auto;
+                padding: 0 1rem;
+            }
+
+            .nav-btn-content {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                margin-left: 0.5rem;
+            }
+
+            .nav-btn-text {
+                font-size: 0.75rem;
+                line-height: 1.3;
+            }
+
+            .nav-btn-label {
+                font-size: 0.875rem;
+                font-weight: 600;
+                line-height: 1.2;
+                margin-top: -0.125rem;
+            }
+
+            .reorder-btn,
+            .account-btn {
+                display: flex !important;
+            }
+
+            .search-icon-mobile {
+                display: none;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .reorder-btn,
+            .account-btn {
+                display: none !important;
+            }
+        }
+
+        /* Main Content */
+        .content {
+            max-width: 32.5rem;
+            margin: 0 auto;
+            padding: 1.5rem 1rem;
+        }
+
+        .walmart-logo-container {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            padding: 0.75rem 0;
+        }
+
+        .walmart-logo {
+            max-width: 280px;
+            width: 100%;
+            height: auto;
+        }
+
+        .main-heading {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: hsl(var(--walmart-navy));
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .steps-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.375rem;
+            font-size: 1rem;
+            font-weight: 700;
+            color: hsl(var(--walmart-navy));
+            margin: 0 auto 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid hsl(var(--primary));
+            width: fit-content;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .lightning-icon {
+            width: 1rem;
+            height: 1rem;
+            fill: hsl(var(--primary));
+        }
+
+        /* Steps */
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-card {
+            background: hsl(var(--card));
+            border-radius: 0.75rem;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .step-number {
+            background-color: hsl(var(--walmart-navy));
+            color: hsl(var(--primary-foreground));
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: hsl(var(--foreground));
+            margin-bottom: 0.25rem;
+        }
+
+        .step-description {
+            font-size: 0.875rem;
+            color: hsl(var(--muted-foreground));
+        }
+
+        /* CTA Button */
+        .cta-button {
+            width: 100%;
+            background-color: hsl(var(--accent));
+            color: hsl(var(--walmart-navy));
+            border: none;
+            border-radius: 9999px;
+            padding: 1.5rem 1.5rem;
+            font-size: 1.125rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 8px 24px rgba(255, 194, 32, 0.3);
+            margin-bottom: 1rem;
+            text-decoration: none;
+        }
+
+        .cta-button:hover {
+            background-color: hsl(45 100% 50%);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(255, 194, 32, 0.4);
+        }
+
+        .checkmark-icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            stroke-width: 3;
+        }
+
+        .members-count {
+            text-align: center;
+            color: hsl(var(--muted-foreground));
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Bonus Card */
+        .bonus-card {
+            background: hsl(var(--primary));
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 113, 220, 0.25);
+        }
+
+        .bonus-header {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            color: hsl(var(--accent));
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.03125rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .bonus-text {
+            color: hsl(var(--primary-foreground));
+            font-size: 0.9375rem;
+            line-height: 1.5;
+        }
+
+        .bonus-highlight {
+            color: hsl(var(--accent));
+            font-weight: 700;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card {
+            background: hsl(var(--card));
+            border-radius: 0.75rem;
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            color: hsl(var(--primary));
+        }
+
+        .feature-text {
+            color: hsl(var(--foreground));
+            font-size: 0.9375rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .disclaimer {
+            font-size: 0.75rem;
+            color: hsl(var(--muted-foreground));
+            text-align: center;
+            line-height: 1.6;
+            padding: 0 0.75rem;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 480px) {
+            .walmart-logo {
+                max-width: 220px;
+            }
+
+            .walmart-logo-container {
+                margin-bottom: 1.25rem;
+                padding: 0.5rem 0;
+            }
+
+            .main-heading {
+                font-size: 1.5rem;
+            }
+
+            .step-card {
+                padding: 1rem;
+            }
+
+            .step-number {
+                width: 2.5rem;
+                height: 2.5rem;
+                font-size: 1.25rem;
+            }
+
+            .step-title {
+                font-size: 1rem;
+            }
+
+            .step-description {
+                font-size: 0.8125rem;
+            }
+
+            .cta-button {
+                font-size: 1rem;
+                padding: 1rem 1.25rem;
+            }
+
+            .disclaimer {
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .content {
+                padding: 3rem 1rem;
+            }
+
+            .main-heading {
+                font-size: 2.25rem;
+            }
+
+            .steps-badge {
+                font-size: 1.125rem;
+            }
+
+            .step-number {
+                width: 3.5rem;
+                height: 3.5rem;
+            }
+
+            .step-title {
+                font-size: 1.25rem;
+            }
+
+            .step-description {
+                font-size: 1rem;
+            }
+
+            .disclaimer {
+                font-size: 0.875rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="header-flex">
+                <!-- Mobile Menu & Logo -->
+                <div class="nav-left">
+                    <button class="header-btn" aria-label="Menu">
+                        <svg class="nav-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                    
+                    <button class="header-btn" aria-label="Walmart Homepage">
+                        <svg class="nav-btn-icon" viewBox="0 0 41 44" fill="none">
+                            <path d="M40.3969 10.9995C39.4691 9.46035 37.6379 8.49144 35.8979 9.44004C32.2151 11.4486 28.8976 13.9431 26.8033 15.6914C26.0994 16.2796 25.6304 17.4735 26.394 18.7403C27.1576 20.0071 28.4718 20.2155 29.3556 19.9251C31.9841 19.063 35.8987 17.5585 39.5563 15.5093C41.2838 14.5412 41.3231 12.5379 40.3953 10.9987" fill="#FFC220"/>
+                            <path d="M40.3953 32.9995C41.3231 31.4604 41.2838 29.4571 39.5563 28.4889C35.8987 26.4398 31.9841 24.9352 29.3556 24.0731C28.4718 23.7835 27.1575 23.9919 26.394 25.258C25.6304 26.5248 26.0994 27.7186 26.8033 28.3069C28.8976 30.0559 32.2151 32.5497 35.8979 34.559C37.6371 35.5076 39.4683 34.5387 40.3969 32.9995" fill="#FFC220"/>
+                            <path d="M20.5006 44C22.3561 44 24.1488 42.9656 24.1598 41.0488C24.1841 36.9903 23.5871 32.9921 23.0529 30.3809C22.873 29.503 22.0277 28.5176 20.5006 28.5176C18.9734 28.5176 18.1273 29.5038 17.9474 30.3809C17.4133 32.9921 16.8162 36.9903 16.8406 41.0488C16.8523 42.9656 18.6442 44 20.4998 44" fill="#FFC220"/>
+                            <path d="M0.605045 33C1.53281 34.5391 3.36399 35.508 5.10325 34.5594C8.78603 32.5508 12.1035 30.0563 14.1979 28.3073C14.9017 27.719 15.3707 26.5252 14.6072 25.2584C13.8436 23.9916 12.5293 23.7832 11.6455 24.0736C9.01699 24.9357 5.10247 26.4402 1.44483 28.4894C-0.282656 29.4575 -0.321935 31.4608 0.60583 33" fill="#FFC220"/>
+                            <path d="M0.603877 10.9995C-0.323888 12.5386 -0.284609 14.5419 1.44287 15.5101C5.10052 17.5592 9.01583 19.0638 11.6436 19.9259C12.5274 20.2155 13.8416 20.0079 14.6052 18.7411C15.3688 17.4742 14.8998 16.2804 14.1959 15.6921C12.1016 13.9431 8.78408 11.4493 5.1013 9.44004C3.36204 8.49144 1.53086 9.46035 0.603092 10.9995" fill="#FFC220"/>
+                            <path d="M20.4998 0C18.6442 0 16.8516 1.03436 16.8406 2.95114C16.8162 7.00961 17.4132 11.0079 17.9474 13.619C18.1273 14.4969 18.9726 15.4831 20.5006 15.4831C22.0285 15.4831 22.8738 14.4969 23.0529 13.619C23.5871 11.0079 24.1841 7.00961 24.1598 2.95114C24.148 1.03436 22.3561 0 20.5006 0" fill="#FFC220"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Desktop Logo -->
+                <div class="logo-desktop">
+                    <svg style="width: 2rem; height: 2rem;" viewBox="0 0 41 44" fill="none">
+                        <path d="M40.3969 10.9995C39.4691 9.46035 37.6379 8.49144 35.8979 9.44004C32.2151 11.4486 28.8976 13.9431 26.8033 15.6914C26.0994 16.2796 25.6304 17.4735 26.394 18.7403C27.1576 20.0071 28.4718 20.2155 29.3556 19.9251C31.9841 19.063 35.8987 17.5585 39.5563 15.5093C41.2838 14.5412 41.3231 12.5379 40.3953 10.9987" fill="#FFC220"/>
+                        <path d="M40.3953 32.9995C41.3231 31.4604 41.2838 29.4571 39.5563 28.4889C35.8987 26.4398 31.9841 24.9352 29.3556 24.0731C28.4718 23.7835 27.1575 23.9919 26.394 25.258C25.6304 26.5248 26.0994 27.7186 26.8033 28.3069C28.8976 30.0559 32.2151 32.5497 35.8979 34.559C37.6371 35.5076 39.4683 34.5387 40.3969 32.9995" fill="#FFC220"/>
+                        <path d="M20.5006 44C22.3561 44 24.1488 42.9656 24.1598 41.0488C24.1841 36.9903 23.5871 32.9921 23.0529 30.3809C22.873 29.503 22.0277 28.5176 20.5006 28.5176C18.9734 28.5176 18.1273 29.5038 17.9474 30.3809C17.4133 32.9921 16.8162 36.9903 16.8406 41.0488C16.8523 42.9656 18.6442 44 20.4998 44" fill="#FFC220"/>
+                        <path d="M0.605045 33C1.53281 34.5391 3.36399 35.508 5.10325 34.5594C8.78603 32.5508 12.1035 30.0563 14.1979 28.3073C14.9017 27.719 15.3707 26.5252 14.6072 25.2584C13.8436 23.9916 12.5293 23.7832 11.6455 24.0736C9.01699 24.9357 5.10247 26.4402 1.44483 28.4894C-0.282656 29.4575 -0.321935 31.4608 0.60583 33" fill="#FFC220"/>
+                        <path d="M0.603877 10.9995C-0.323888 12.5386 -0.284609 14.5419 1.44287 15.5101C5.10052 17.5592 9.01583 19.0638 11.6436 19.9259C12.5274 20.2155 13.8416 20.0079 14.6052 18.7411C15.3688 17.4742 14.8998 16.2804 14.1959 15.6921C12.1016 13.9431 8.78408 11.4493 5.1013 9.44004C3.36204 8.49144 1.53086 9.46035 0.603092 10.9995" fill="#FFC220"/>
+                        <path d="M20.4998 0C18.6442 0 16.8516 1.03436 16.8406 2.95114C16.8162 7.00961 17.4132 11.0079 17.9474 13.619C18.1273 14.4969 18.9726 15.4831 20.5006 15.4831C22.0285 15.4831 22.8738 14.4969 23.0529 13.619C23.5871 11.0079 24.1841 7.00961 24.1598 2.95114C24.148 1.03436 22.3561 0 20.5006 0" fill="#FFC220"/>
+                    </svg>
+                </div>
+
+                <!-- Search Icon - Mobile Only -->
+                <button class="header-btn search-icon-mobile" aria-label="Search">
+                    <svg class="nav-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+
+                <!-- Right Navigation -->
+                <div class="nav-right">
+                    <button class="header-btn nav-btn reorder-btn" aria-label="Reorder">
+                        <svg class="nav-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+                            <path d="M21 3v5h-5"></path>
+                        </svg>
+                        <div class="nav-btn-content">
+                            <span class="nav-btn-text">Reorder</span>
+                            <span class="nav-btn-label">My Items</span>
+                        </div>
+                    </button>
+
+                    <button class="header-btn nav-btn account-btn" aria-label="Account">
+                        <svg class="nav-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <div class="nav-btn-content">
+                            <span class="nav-btn-text">Sign In</span>
+                            <span class="nav-btn-label">Account</span>
+                        </div>
+                    </button>
+
+                    <button class="header-btn nav-btn" aria-label="Cart">
+                        <svg class="nav-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span class="cart-badge">0</span>
+                        <span class="nav-btn-text" style="margin-top: 0.125rem;">$0.00</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content">
+        <!-- Walmart Logo -->
+        <div class="walmart-logo-container">
+            <img src="https://i.ibb.co/KPwK2HR/Walmart-logo-2008-svg.png" alt="Walmart" class="walmart-logo">
+        </div>
+
+        <!-- Main Heading -->
+        <h1 class="main-heading">Get $1000 Walmart Credit</h1>
+
+        <!-- 3 Easy Steps Badge -->
+        <div class="steps-badge">
+            <svg class="lightning-icon" viewBox="0 0 24 24">
+                <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"></path>
+            </svg>
+            3 Easy Steps
+        </div>
+
+        <!-- Steps Section -->
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3 class="step-title">Add Your Details</h3>
+                    <p class="step-description">Enter your email and basic info — Get instant access to the NRU programme</p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3 class="step-title">Complete Simple Tasks</h3>
+                    <p class="step-description">Quick activities to help us serve you better – each one brings you closer to your credit!</p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3 class="step-title">Receive Your Walmart Credit</h3>
+                    <p class="step-description">Reach the target — Get $1000 sent directly to your Walmart account for groceries & essentials</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Button -->
+        <a href="#" id="cta-link" class="cta-button">
+            <svg class="checkmark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            Start Now
+        </a>
+
+        <!-- Members Count -->
+        <p class="members-count">50K+ families helped daily</p>
+
+        <!-- Pro Tip Card -->
+        <div class="bonus-card">
+            <div class="bonus-header">
+                <svg class="lightning-icon" viewBox="0 0 24 24">
+                    <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"></path>
+                </svg>
+                PRO TIP
+            </div>
+            <p class="bonus-text">
+                If you complete <strong>5 tasks</strong> in one day you receive a 
+                <strong class="bonus-highlight">$200 bonus credit</strong> — today only!
+            </p>
+        </div>
+
+        <!-- Feature Cards Grid -->
+        <div class="features-grid">
+            <div class="feature-card">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+                <p class="feature-text">100% Secure</p>
+            </div>
+
+            <div class="feature-card">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+                <p class="feature-text">$2M+ Given Back</p>
+            </div>
+
+            <div class="feature-card">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <p class="feature-text">50K+ Families</p>
+            </div>
+
+            <div class="feature-card">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="#0071dc">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <p class="feature-text">4.7★ Rating</p>
+            </div>
+        </div>
+
+        <!-- Disclaimer -->
+        <p class="disclaimer">
+            Walmart is committed to supporting communities affected by recent government benefit reductions. 
+            This NRU programme helps families access essential groceries and supplies during difficult times.
+        </p>
+    </main>
+
+    <script>
+        // Build CTA link with URL parameters
+        function buildCTALink() {
+            const baseUrl = 'https://t.afftrackr.com/?nc2u=u7PCpLTfjIrY5mHZFj6nmo5gMNMdJ0vVvQJDRoz7h5U%3d';
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            const f5c = urlParams.get('f5c');
+            const s1 = urlParams.get('s1');
+            
+            const params = new URLSearchParams();
+            if (f5c) params.set('f5c', f5c);
+            if (s1) params.set('s1', s1);
+            
+            const queryString = params.toString();
+            return queryString ? baseUrl + '&' + queryString : baseUrl + '&s1=';
+        }
+
+        // Set the CTA link on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const ctaLink = document.getElementById('cta-link');
+            if (ctaLink) {
+                ctaLink.href = buildCTALink();
+            }
+        });
+    </script>
+</body>
+</html>
